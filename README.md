@@ -8,7 +8,7 @@ A circular year calendar drawn as a poster. Every day is written in **Church Sla
 
 The whole application is one static file, [`index.html`](index.html). There is no build step, no framework and no server. The wheel itself is generated as SVG by a script on every change.
 
-[Orthodox Calendar Screenshot](Screenshot_2026-12-14.jpg)
+![Orthodox Calendar Screenshot](Screenshot_2026-12-14.jpg)
 
 ## What it does
 
