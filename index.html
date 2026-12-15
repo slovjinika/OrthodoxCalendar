@@ -288,7 +288,7 @@ function items(civil,old,N){
 /* аркуш: екран (квадрат) або А4/А3 (книжкова, 1:√2); логотип внизу або в центрі; підпис унизу */
 function layout(){
   const a=S.fmt!='screen',bot=S.logo=='bottom',ctr=S.logo=='center',ct=S.ctext.trim(),cred=!!S.comm,foot=cred||!!ct,two=cred&&!!ct;
-  const lw0=150*S.logoSz/100,lw=ctr?Math.min(lw0,200):lw0,s=lw/LW,h=lw*300/LW,fh=foot?(two?46:32):0,mx=a?60:36;
+  const lw0=127.5*S.logoSz/100,lw=ctr?Math.min(lw0,200):lw0,s=lw/LW,h=lw*300/LW,fh=foot?(two?46:32):0,mx=a?60:36;
   let vb,lg=null,ft=null;
   if(a){
     vb=[-550,-593,1100,1556];
@@ -555,7 +555,7 @@ async function saveFile(kind){
     else{
       const file=new File([data],name,{type:data.type});
       if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
-      const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     }
   }catch(e){if(!e||(e.code!='declined'&&e.name!='AbortError'))$('msg').textContent=t(29)}
 }
