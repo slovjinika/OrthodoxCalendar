@@ -1,6 +1,6 @@
 ![Orthodox Calendar by Slovjinika](OrthodoxCalendar.jpg)
 
-# OrthodoxCalendar
+# OrthodoxCalendar by Slovjinika
 
 A circular year calendar drawn as a poster. Every day is written in **Church Slavonic numerals** (with titlo), church feasts and fasts are colour-coded, and the whole wheel can be downloaded as a **PNG or SVG** in screen size, **A4** or **A3**. A plain secular calendar with ordinary digits is one click away.
 
