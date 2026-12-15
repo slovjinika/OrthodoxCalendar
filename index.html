@@ -122,7 +122,6 @@ const NAMES={
 uk:'Обрізання Господнє|Богоявлення|Стрітення Господнє|Благовіщення|Різдво Івана Хрестителя|Апостолів Петра і Павла|Преображення Господнє|Успіння Богородиці|Усікновення голови Івана Хрестителя|Різдво Богородиці|Воздвиження Хреста|Покрова Богородиці|Введення Богородиці до храму|Святого Миколая|Різдво Христове|Пасха — Воскресіння Христове|Світлий тиждень|Вхід Господній до Єрусалима|Вознесіння Господнє|Трійця, П’ятидесятниця|Постний день|Великий піст|Петрів піст|Успенський піст|Різдвяний піст|Навечір’я Богоявлення'.split('|'),
 ru:'Обрезание Господне|Богоявление|Сретение Господне|Благовещение|Рождество Иоанна Крестителя|Апостолов Петра и Павла|Преображение Господне|Успение Богородицы|Усекновение главы Иоанна Крестителя|Рождество Богородицы|Воздвижение Креста|Покров Богородицы|Введение во храм Богородицы|Святителя Николая|Рождество Христово|Пасха, Воскресение Христово|Светлая седмица|Вход Господень в Иерусалим|Вознесение Господне|Троица, Пятидесятница|Постный день|Великий пост|Петров пост|Успенский пост|Рождественский пост|Навечерие Богоявления'.split('|'),
 en:'Circumcision of the Lord|Theophany|Meeting of the Lord|Annunciation|Nativity of John the Baptist|Apostles Peter and Paul|Transfiguration|Dormition of the Theotokos|Beheading of John the Baptist|Nativity of the Theotokos|Exaltation of the Cross|Protection of the Theotokos|Entry of the Theotokos into the Temple|Saint Nicholas|Nativity of Christ|Pascha, Resurrection of Christ|Bright Week|Entry into Jerusalem|Ascension|Pentecost|Fast day|Great Lent|Apostles’ Fast|Dormition Fast|Nativity Fast|Eve of Theophany'.split('|')};
-const RUE='Януар|Фебруар|Марец|Апріл|Май|Юній|Юлій|Авґуст|Септембер|Октобер|Новембер|Децембер'.split('|');
 
 function detect(){
   const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q])return q;
@@ -139,7 +138,7 @@ const FS={Inter:["'Inter',system-ui,sans-serif",'Inter:wght@400;500;600;700'],Ro
   'Noto Sans':[NSANS,''],'Noto Serif':["'Noto Serif',Georgia,serif",'Noto+Serif:wght@400;600;700'],Serif:["Georgia,'Times New Roman',serif",'']};
 const CSF=['Ponomar','Pochaevsk','Triodion','Monomakh','Shafarik'];
 const csStack=n=>`'${n}','Ponomar','Ponomar Unicode TT','Ponomar Unicode','Times New Roman',serif`;
-const DEF={mode:'church',old:0,legend:1,shO:1,shF:1,shP:1,shW:1,shE:1,logo:'bottom',logoSz:100,fmt:'screen',num:'cyr',era:'ad',mNum:1,mName:1,mSep:1,
+const DEF={mode:'church',old:0,legend:1,shO:1,shF:1,shP:1,shW:1,shE:1,logo:'bottom',logoSz:100,fmt:'screen',num:'cyr',numC:'ara',era:'ad',mNum:1,mName:1,mSep:1,
   cross:1,today:0,amMark:0,fsD:100,fsT:100,lw:100,cOrd:'#111111',cFea:'#b30000',cFas:'#7a7a7a',cWe:'#b30000',cLine:'#b30000',
   font:'Inter',csf:'Ponomar',comm:0,ctext:'',side:'right',lang:''};
 const KEY='wheelcal-1';
@@ -149,14 +148,14 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in DEF)if(k 
 [['logoSz',40,200],['fsD',70,140],['fsT',70,140],['lw',50,300]].forEach(([k,a,b])=>{S[k]=+S[k];if(!(S[k]>=a&&S[k]<=b))S[k]=DEF[k]});
 if(!FS[S.font])S.font=DEF.font;if(!CSF.includes(S.csf))S.csf=DEF.csf;if(S.era!='am')S.era='ad';if(S.mode!='civil')S.mode='church';if(!LANGS[S.lang])S.lang='';
 if(!['bottom','center','off'].includes(S.logo))S.logo='bottom';if(!['screen','a4','a3'].includes(S.fmt))S.fmt='screen';
-if(S.num!='ara')S.num='cyr';if(S.side!='left')S.side='right';S.ctext=String(S.ctext||'').slice(0,80);
+if(S.num!='ara')S.num='cyr';if(S.numC!='cyr')S.numC='ara';if(S.side!='left')S.side='right';S.ctext=String(S.ctext||'').slice(0,80);
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let LANG=S.lang||detect();
 const loaded={};
 function loadFont(n){const q=FS[n][1];if(!q||loaded[n])return;loaded[n]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)}
 
 /* церковнослов’янські шрифти Google Fonts: один файл лише з потрібними літерами */
-const NUMCH='абвгдєѕзиѳіклмнѯѻпчрстѵфхѱѿц\u0482\u0483/ ';
+const NUMCH='абвгдєѕзиѳіклмнѯѻпчрстѵфхѱѿц\u0482\u04830123456789/ ';
 const csUrl=n=>'https://fonts.googleapis.com/css2?family='+encodeURIComponent(n)+'&display=swap&text='+encodeURIComponent(NUMCH);
 const NSANSURL='https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap';
 const csLoaded={};
@@ -259,14 +258,32 @@ const css=(civil,F,cyr)=>{
 const t=(i,y)=>((I[LANG]||I.en)[i]||I.en[i]).replace('{y}',y);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const locOf=l=>{for(const x of (l=='cnr'?['cnr','sr-Latn-ME']:l=='rue'?['uk']:[l]))if(Intl.DateTimeFormat.supportedLocalesOf([x]).length)return x;return 'en'};
+/* назви місяців і днів тижня вписано для кожної мови, щоб не залежати від даних браузера:
+   [місяці, місяці в родовому відмінку (порожньо — ті самі), дні тижня коротко, дні тижня повністю] — з понеділка */
+const CAL={
+en:['January February March April May June July August September October November December','','Mon Tue Wed Thu Fri Sat Sun','Monday Tuesday Wednesday Thursday Friday Saturday Sunday'],
+uk:['Січень Лютий Березень Квітень Травень Червень Липень Серпень Вересень Жовтень Листопад Грудень','січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня','Пн Вт Ср Чт Пт Сб Нд','понеділок вівторок середа четвер пʼятниця субота неділя'],
+be:['Студзень Люты Сакавік Красавік Май Чэрвень Ліпень Жнівень Верасень Кастрычнік Лістапад Снежань','студзеня лютага сакавіка красавіка мая чэрвеня ліпеня жніўня верасня кастрычніка лістапада снежня','Пн Аў Ср Чц Пт Сб Нд','панядзелак аўторак серада чацвер пятніца субота нядзеля'],
+ru:['Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь','января февраля марта апреля мая июня июля августа сентября октября ноября декабря','Пн Вт Ср Чт Пт Сб Вс','понедельник вторник среда четверг пятница суббота воскресенье'],
+bg:['Януари Февруари Март Април Май Юни Юли Август Септември Октомври Ноември Декември','','Пн Вт Ср Чт Пт Сб Нд','понеделник вторник сряда четвъртък петък събота неделя'],
+mk:['Јануари Февруари Март Април Мај Јуни Јули Август Септември Октомври Ноември Декември','','Пон Вто Сре Чет Пет Саб Нед','понеделник вторник среда четврток петок сабота недела'],
+sr:['Јануар Фебруар Март Април Мај Јун Јул Август Септембар Октобар Новембар Децембар','јануара фебруара марта априла маја јуна јула августа септембра октобра новембра децембра','Пон Уто Сре Чет Пет Суб Нед','понедељак уторак среда четвртак петак субота недеља'],
+cnr:['Januar Februar Mart April Maj Jun Jul Avgust Septembar Oktobar Novembar Decembar','januara februara marta aprila maja juna jula avgusta septembra oktobra novembra decembra','Pon Uto Sri Čet Pet Sub Ned','ponedjeljak utorak srijeda četvrtak petak subota nedjelja'],
+rue:['Януар Фебруар Марец Апріл Май Юній Юлій Авґуст Септембер Октобер Новембер Децембер','','Пн Вт Ср Чт Пт Сб Нд','понедїлник вівторок середа четверь пятниця субота недїля'],
+hr:['Siječanj Veljača Ožujak Travanj Svibanj Lipanj Srpanj Kolovoz Rujan Listopad Studeni Prosinac','siječnja veljače ožujka travnja svibnja lipnja srpnja kolovoza rujna listopada studenoga prosinca','Pon Uto Sri Čet Pet Sub Ned','ponedjeljak utorak srijeda četvrtak petak subota nedjelja'],
+cs:['Leden Únor Březen Duben Květen Červen Červenec Srpen Září Říjen Listopad Prosinec','ledna února března dubna května června července srpna září října listopadu prosince','Po Út St Čt Pá So Ne','pondělí úterý středa čtvrtek pátek sobota neděle'],
+sk:['Január Február Marec Apríl Máj Jún Júl August September Október November December','januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra','Po Ut St Št Pi So Ne','pondelok utorok streda štvrtok piatok sobota nedeľa']};
 function txt(){
-  const lc=locOf(LANG),mf=new Intl.DateTimeFormat(lc,{month:'long'}),wf=new Intl.DateTimeFormat(lc,{weekday:'short'});
-  return{lc,
-    mn:LANG=='rue'?RUE:[...Array(12)].map((_,i)=>cap(mf.format(new Date(2027,i,15)))),
-    wd:[...Array(7)].map((_,i)=>cap(wf.format(new Date(2027,0,4+i)))),
-    df:new Intl.DateTimeFormat(lc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
-    dl:new Intl.DateTimeFormat(lc,{dateStyle:'full'})};
+  const c=CAL[LANG]||CAL.en,sp=x=>x.split(' '),mn=sp(c[0]),gn=c[1]?sp(c[1]):mn.map(x=>x.toLowerCase()),wd=sp(c[2]),wl=sp(c[3]);
+  const fmt=dt=>{
+    const w=(dt.getDay()+6)%7,d=dt.getDate(),m=dt.getMonth(),y=dt.getFullYear();
+    if(LANG=='en')return `${wl[w]}, ${mn[m]} ${d}, ${y}`;
+    if(LANG=='rue')return `${wl[w]}, ${d}. ${mn[m].toLowerCase()} ${y}`;
+    if(LANG=='sr'||LANG=='cnr'||LANG=='hr')return `${wl[w]}, ${d}. ${gn[m]} ${y}.`;
+    if(LANG=='cs'||LANG=='sk')return `${wl[w]} ${d}. ${gn[m]} ${y}`;
+    return `${wl[w]}, ${d} ${gn[m]} ${y}`;
+  };
+  return{mn,wd,df:{format:fmt},dl:{format:fmt}};
 }
 /* ліцензійний підпис: з’являється, коли ввімкнено «комерційне використання», і не редагується */
 const credit=()=>`${t(56)} OrthodoxCalendar (Slovjinika, https://github.com/slovjinika/OrthodoxCalendar) · CC BY-SA 4.0`;
@@ -276,7 +293,7 @@ function items(civil,old,N){
   const n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate()),day=i=>new Date(td.getFullYear(),td.getMonth(),td.getDate()+i);
   if(civil){
     const w=td.getDay(),we=w==0||w==6;let i=0;while(day(i).getDay()%6==0)i++;
-    return[{c:S.cOrd,n:String(day(i).getDate()),l:t(16),b:!we,d:day(i),v:S.shW},{c:S.cWe,n:String(we?0:6-w),l:t(17),b:we,d:day(we?0:6-w),v:S.shE}].filter(x=>x.v);
+    return[{c:S.cOrd,n:N(day(i).getDate()),l:t(16),b:!we,d:day(i),v:S.shW},{c:S.cWe,n:we?'0':N(6-w),l:we?'':t(17),b:we,d:day(we?0:6-w),v:S.shE}].filter(x=>x.v);
   }
   const tk=kindOf(td,old);
   return[['o',S.cOrd,13,S.shO],['f',S.cFea,14,S.shF],['p',S.cFas,15,S.shP]].filter(x=>x[3]).map(([k,c,l])=>{
@@ -306,7 +323,7 @@ function layout(){
 }
 
 function wheel(Y){
-  const civil=S.mode=='civil',cyr=!civil&&S.num=='cyr',old=!!S.old,F=FS[S.font][0],X=txt(),C=civil?{}:cc(Y,old),L=layout(),
+  const civil=S.mode=='civil',cyr=(civil?S.numC:S.num)=='cyr',old=!!S.old,F=FS[S.font][0],X=txt(),C=civil?{}:cc(Y,old),L=layout(),
     NL=NAMES[{uk:'uk',be:'uk',rue:'uk',ru:'ru'}[LANG]||'en'],N=n=>cyr?cs(n):String(n),dS=S.fsD/100,tS=S.fsT/100;
   const now=new Date(),isNow=Y==now.getFullYear(),sh=old?(Y/100|0)-(Y/400|0)-2:0,amD=new Date(Y,8,1+sh);
   let defs='',ring='',cells='',sep='',wk='',tdC=null,amC=null;
@@ -342,7 +359,7 @@ function wheel(Y){
   /* центр */
   const ctr=S.logo=='center',its=S.legend&&!ctr?items(civil,old,N):[],showLeg=its.length>0,d0=(showLeg||ctr)?0:28;
   let hub,leg='';
-  if(civil)hub=`<text class="yearn" y="${-16+d0}">${Y}</text><text class="sty" y="${34+d0}">${t(12)}</text>`;
+  if(civil)hub=cyr?`<text class="year" y="${-30+d0}">${cs(Y)}</text><text class="yr2" y="${18+d0}">${Y}</text><text class="sty" y="${42+d0}">${t(12)}</text>`:`<text class="yearn" y="${-16+d0}">${Y}</text><text class="sty" y="${34+d0}">${t(12)}</text>`;
   else{
     const am=S.era=='am',a=Y+5508,b=Y+5509,c=`<text class="cap" y="${-102+d0}">${t(am?9:8)}</text>`,sl=t(S.old?11:10);
     hub=cyr
@@ -352,7 +369,7 @@ function wheel(Y){
   if(showLeg||ctr)leg=`<path class="hl" d="M-120 62H120"/>`;
   if(showLeg)leg+=its.map((it,i)=>{const x=(i-(its.length-1)/2)*118;
     return `<g><title>${X.dl.format(it.d)}</title><text class="st" fill="${it.c}" x="${x}" y="98">${it.n}</text>`
-      +it.l.split(', ').map((s,k)=>`<text class="sl${it.b?' b':''}" x="${x}" y="${z(122+15*k,tS)}">${s}</text>`).join('')+'</g>'}).join('');
+      +(it.l?it.l.split(', '):[]).map((s,k,r)=>`<text class="sl${it.b?' b':''}" x="${x}" y="${z(122+15*k,tS)}">${s}${k<r.length-1?',':''}</text>`).join('')+'</g>'}).join('');
   const lg=L.lg?`<g class="logo" data-x="${f(L.lg.x)}" data-y="${f(L.lg.y)}" data-s="${L.lg.s}" transform="translate(${f(L.lg.x)} ${f(L.lg.y)}) scale(${L.lg.s})">${LOGO}</g>`:'';
   /* підпис внизу: ліцензія (при комерційному використанні) та власний текст з лівого чи правого боку */
   let fts='';
@@ -390,7 +407,7 @@ function vis(){
   $('sty').hidden=civil;
   document.querySelectorAll('.chu').forEach(e=>e.hidden=civil);
   document.querySelectorAll('.civ').forEach(e=>e.hidden=!civil);
-  $('oCsf').closest('.row').hidden=civil||S.num!='cyr';
+  $('oCsf').closest('.row').hidden=(civil?S.numC:S.num)!='cyr';
 }
 function draw(){
   vis();loadFont(S.font);loadCs(S.csf);
@@ -412,9 +429,10 @@ const ROWS=[
  {id:'oLogo',k:'logo',ty:'sel',lk:35,o:[['bottom',36],['center',37],['off',38]]},
  {id:'oLogoSz',k:'logoSz',ty:'rng',lk:43,min:40,max:200,st:5},
  {id:'oNum',k:'num',ty:'sel',lk:52,o:[['cyr',53],['ara',54]],c:'chu'},
+ {id:'oNumC',k:'numC',ty:'sel',lk:52,o:[['ara',54],['cyr',53]],c:'civ'},
  {id:'oEra',k:'era',ty:'sel',lk:33,o:[['ad',20],['am',21]],c:'chu'},
  {id:'oFont',k:'font',ty:'sel',lk:50,o:Object.keys(FS).map(n=>[n,n])},
- {id:'oCsf',k:'csf',ty:'sel',lk:51,o:CSF.map(n=>[n,n]),c:'chu'},
+ {id:'oCsf',k:'csf',ty:'sel',lk:51,o:CSF.map(n=>[n,n])},
  {id:'oFsD',k:'fsD',ty:'rng',lk:46,min:70,max:140,st:5},
  {id:'oFsT',k:'fsT',ty:'rng',lk:47,min:70,max:140,st:5},
  {id:'oLw',k:'lw',ty:'rng',lk:48,min:50,max:300,st:10},
@@ -487,7 +505,7 @@ sync();applyLang();draw();
 
 /* ---------- завантаження плаката ---------- */
 const svgEl=()=>document.querySelector('#wheel svg');
-const needCs=()=>S.mode!='civil'&&S.num=='cyr';
+const needCs=()=>(S.mode=='civil'?S.numC:S.num)=='cyr';
 const xml=()=>{
   const sv=svgEl(),s=sv.cloneNode(true),st=s.querySelector('style'),q=FS[S.font][1],vb=sv.viewBox.baseVal,
     mm={a4:['210mm','297mm'],a3:['297mm','420mm']}[S.fmt];
