@@ -302,7 +302,7 @@ function items(civil,old,N){
   const n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate()),day=i=>new Date(td.getFullYear(),td.getMonth(),td.getDate()+i);
   if(civil){
     const w=td.getDay(),we=w==0||w==6;let i=0;while(day(i).getDay()%6==0)i++;
-    return[{c:S.cOrd,n:N(day(i).getDate()),l:t(16),b:!we,d:day(i),v:S.shW},{c:S.cWe,n:we?'0':N(6-w),l:we?'':t(17),b:we,d:day(we?0:6-w),v:S.shE}].filter(x=>x.v);
+    return[{c:S.cOrd,n:N(day(i).getDate()),l:t(16),b:!we,d:day(i),v:S.shW},{c:S.cWe,n:N(6-w),l:t(17),b:false,d:day(6-w),v:S.shE&&!we}].filter(x=>x.v);
   }
   const tk=kindOf(td,old);
   return[['o',S.cOrd,13,S.shO],['f',S.cFea,14,S.shF],['p',S.cFas,15,S.shP]].filter(x=>x[3]).map(([k,c,l])=>{
